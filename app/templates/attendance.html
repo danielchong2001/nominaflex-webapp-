@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Marcaciones{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Marcaciones</h1>
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h6">Registrar entrada o salida</h2>
+  <form method="post" class="row g-2" id="mark">{{ csrf() }}
+    <div class="col-md-6"><select class="form-select" name="employee_id" required>
+      <option value="">Seleccione un empleado…</option>
+      {% for e in employees %}<option value="{{ e.id }}">{{ e.last_name }}, {{ e.first_name }} ({{ e.cedula }})</option>{% endfor %}
+    </select></div>
+    <div class="col-auto"><button class="btn btn-success" formaction="{{ url_for('attendance.mark', kind='check-in') }}">Registrar entrada</button></div>
+    <div class="col-auto"><button class="btn btn-outline-danger" formaction="{{ url_for('attendance.mark', kind='check-out') }}">Registrar salida</button></div>
+  </form>
+  <p class="small text-muted mt-2 mb-0">La hora la fija el servidor, no este navegador.</p>
+</div></div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-4"><select class="form-select" name="employee_id">
+    <option value="">Todos los empleados</option>
+    {% for e in employees %}<option value="{{ e.id }}" {% if e.id == employee_id %}selected{% endif %}>{{ e.last_name }}, {{ e.first_name }}</option>{% endfor %}
+  </select></div>
+  <div class="col-auto"><input class="form-control" type="date" name="date_from" value="{{ date_from }}" aria-label="Desde"></div>
+  <div class="col-auto"><input class="form-control" type="date" name="date_to" value="{{ date_to }}" aria-label="Hasta"></div>
+  <div class="col-auto"><button class="btn btn-outline-secondary">Filtrar</button></div>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Empleado</th><th>Entrada</th><th>Salida</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td>{{ r.employee_name }}</td><td>{{ r.check_in|local_dt }}</td>
+      <td>{% if r.check_out %}{{ r.check_out|local_dt }}{% else %}<span class="badge text-bg-info">En turno</span>{% endif %}</td></tr>
+  {% else %}
+  <tr><td colspan="3" class="text-center text-muted py-4">Sin marcaciones para el filtro.</td></tr>
+  {% endfor %}
+  </tbody></table></div></div>
+<p class="small text-muted mt-2">Horas mostradas en horario de Panamá (UTC−5).</p>
+{% endblock %}

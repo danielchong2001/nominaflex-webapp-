@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Empleados{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Empleados</h1>
+  <a class="btn btn-primary" href="{{ url_for('employees.new') }}">Nuevo empleado</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Cédula, nombre o apellido"></div>
+  <div class="col-auto d-flex align-items-center"><div class="form-check">
+    <input class="form-check-input" type="checkbox" name="only_active" id="oa" {% if only_active %}checked{% endif %}>
+    <label class="form-check-label" for="oa">Solo activos</label></div></div>
+  <div class="col-auto"><button class="btn btn-outline-secondary">Buscar</button></div>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Cédula</th><th>Nombre</th><th>Cargo</th><th>Departamento</th><th>Ingreso</th><th class="text-end">Salario base</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for e in employees %}
+  <tr>
+    <td>{{ e.cedula }}</td><td>{{ e.last_name }}, {{ e.first_name }}</td><td>{{ e.position }}</td><td>{{ e.department }}</td>
+    <td>{{ e.hire_date }}</td><td class="money">{{ e.base_salary|money }}</td>
+    <td>{% if e.is_active %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
+    <td class="text-end text-nowrap">
+      {% if current_user.is_admin %}<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('employees.edit', employee_id=e.id) }}">Editar</a>{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="text-center text-muted py-4">No hay empleados que coincidan.</td></tr>
+  {% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

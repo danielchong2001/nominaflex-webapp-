@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Bienvenido, {{ current_user.full_name }}</h1>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Empleados</h2><p class="text-muted">Registrar y consultar expedientes.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('employees.index') }}">Abrir</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('employees.new') }}">Nuevo empleado</a></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Marcaciones</h2><p class="text-muted">Registrar entradas y salidas, y consultarlas.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('attendance.index') }}">Abrir</a></div></div></div>
+  {% if current_user.is_admin %}
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Usuarios</h2><p class="text-muted">Activar cuentas y asignar niveles de acceso.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('users.index') }}">Abrir</a></div></div></div>
+  {% endif %}
+</div>
+{% endblock %}

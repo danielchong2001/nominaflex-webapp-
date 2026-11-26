@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Usuarios{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Usuarios</h1>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Usuario</th><th>Nombre</th><th>Nivel</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.username }}</td><td>{{ u.full_name }}</td>
+    <td>
+      {% if u.id == current_user.id %}{{ u.level }}{% else %}
+      <form method="post" action="{{ url_for('users.update', user_id=u.id) }}" class="d-flex gap-2">
+        {{ csrf() }}<input type="hidden" name="action" value="level">
+        <select name="level" class="form-select form-select-sm" onchange="this.form.submit()">
+          {% for l in levels %}<option value="{{ l }}" {% if l == u.level %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </form>{% endif %}
+    </td>
+    <td>{% if u.is_active %}<span class="badge text-bg-success">Activa</span>{% else %}<span class="badge text-bg-warning">Pendiente / inactiva</span>{% endif %}</td>
+    <td class="text-end">
+      {% if u.id != current_user.id %}
+      <form method="post" action="{{ url_for('users.update', user_id=u.id) }}">
+        {{ csrf() }}
+        {% if u.is_active %}<input type="hidden" name="action" value="deactivate"><button class="btn btn-outline-danger btn-sm">Desactivar</button>
+        {% else %}<input type="hidden" name="action" value="activate"><button class="btn btn-success btn-sm">Activar</button>{% endif %}
+      </form>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar empleado' if editing else 'Nuevo empleado' }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ 'Editar empleado' if editing else 'Nuevo empleado' }}</h1>
+<div class="card"><div class="card-body">
+<form method="post" class="row g-3">{{ csrf() }}
+  <div class="col-md-4"><label class="form-label" for="cedula">Cédula</label>
+    <input class="form-control" id="cedula" name="cedula" value="{{ employee.get('cedula', '') }}" required minlength="5" maxlength="20" {% if editing %}readonly{% endif %}></div>
+  <div class="col-md-4"><label class="form-label" for="first_name">Nombre</label>
+    <input class="form-control" id="first_name" name="first_name" value="{{ employee.get('first_name', '') }}" required maxlength="80"></div>
+  <div class="col-md-4"><label class="form-label" for="last_name">Apellido</label>
+    <input class="form-control" id="last_name" name="last_name" value="{{ employee.get('last_name', '') }}" required maxlength="80"></div>
+  <div class="col-md-4"><label class="form-label" for="email">Correo (opcional)</label>
+    <input class="form-control" id="email" name="email" type="email" value="{{ employee.get('email') or '' }}" maxlength="120"></div>
+  <div class="col-md-4"><label class="form-label" for="position">Cargo</label>
+    <input class="form-control" id="position" name="position" value="{{ employee.get('position', '') }}" required maxlength="80"></div>
+  <div class="col-md-4"><label class="form-label" for="department">Departamento</label>
+    <input class="form-control" id="department" name="department" value="{{ employee.get('department', '') }}" required maxlength="80"></div>
+  <div class="col-md-4"><label class="form-label" for="base_salary">Salario base mensual (USD)</label>
+    <input class="form-control" id="base_salary" name="base_salary" type="number" step="0.01" min="0.01" value="{{ employee.get('base_salary', '') }}" required></div>
+  <div class="col-md-4"><label class="form-label" for="hire_date">Fecha de ingreso</label>
+    <input class="form-control" id="hire_date" name="hire_date" type="date" value="{{ employee.get('hire_date', '') }}" required {% if editing %}readonly{% endif %}></div>
+  {% if editing %}
+  <div class="col-md-4 d-flex align-items-end"><div class="form-check">
+    <input class="form-check-input" type="checkbox" id="is_active" name="is_active" {% if employee.get('is_active') %}checked{% endif %}>
+    <label class="form-check-label" for="is_active">Empleado activo</label></div></div>
+  {% endif %}
+  <div class="col-12">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-link" href="{{ url_for('employees.index') }}">Cancelar</a>
+  </div>
+</form></div></div>
+{% endblock %}
