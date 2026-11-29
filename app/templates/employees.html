@@ -21,6 +21,7 @@
     <td>{{ e.hire_date }}</td><td class="money">{{ e.base_salary|money }}</td>
     <td>{% if e.is_active %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
     <td class="text-end text-nowrap">
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('vacations.balance', employee_id=e.id) }}">Vacaciones</a>
       {% if current_user.is_admin %}<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('employees.edit', employee_id=e.id) }}">Editar</a>{% endif %}
     </td>
   </tr>

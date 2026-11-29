@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Vacaciones de {{ b.employee_name }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">{{ b.employee_name }}</h1>
+<p class="text-muted">Ingreso: {{ b.hire_date }} · {{ b.service_days }} días de servicio</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Ganadas</div><div class="h3 mb-0">{{ b.accrued }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Tomadas</div><div class="h3 mb-0">{{ b.taken }}</div></div></div></div>
+  <div class="col-md-4"><div class="card border-start border-4 border-success"><div class="card-body"><div class="text-muted small">Saldo disponible</div><div class="h3 mb-0">{{ b.balance }}</div></div></div></div>
+</div>
+<p class="small text-muted">Se gana 1 día por cada 11 de servicio (Art. 54, Código de Trabajo), con un decimal.</p>
+
+{% if current_user.is_admin %}
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h6">Registrar vacaciones tomadas</h2>
+  <form method="post" class="row g-2">{{ csrf() }}
+    <div class="col-auto"><label class="form-label small" for="start_date">Desde</label><input class="form-control" id="start_date" type="date" name="start_date" required></div>
+    <div class="col-auto"><label class="form-label small" for="end_date">Hasta</label><input class="form-control" id="end_date" type="date" name="end_date" required></div>
+    <div class="col-auto d-flex align-items-end"><button class="btn btn-primary">Registrar</button></div>
+  </form>
+</div></div>
+{% endif %}
+
+<h2 class="h5">Historial</h2>
+<div class="card"><div class="table-responsive"><table class="table mb-0">
+  <thead><tr><th>Desde</th><th>Hasta</th><th class="text-end">Días</th></tr></thead>
+  <tbody>
+  {% for v in b.history %}<tr><td>{{ v.start_date }}</td><td>{{ v.end_date }}</td><td class="money">{{ v.days }}</td></tr>
+  {% else %}<tr><td colspan="3" class="text-center text-muted py-3">Sin vacaciones registradas.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+<a class="btn btn-link mt-2" href="{{ url_for('vacations.index') }}">← Volver</a>
+{% endblock %}

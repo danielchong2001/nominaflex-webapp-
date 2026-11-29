@@ -46,9 +46,9 @@ def create_app(init_db: bool = True) -> Flask:
     app.jinja_env.filters["money"] = money
     app.jinja_env.filters["local_dt"] = local_dt
 
-    from .views import attendance, auth, employees, users
+    from .views import attendance, auth, employees, payroll, users, vacations
 
-    for module in (auth, users, employees, attendance):
+    for module in (auth, users, employees, attendance, vacations, payroll):
         app.register_blueprint(module.bp)
 
     # --- CSRF mínimo: token por sesión exigido en todo POST ---

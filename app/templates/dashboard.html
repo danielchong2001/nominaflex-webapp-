@@ -10,7 +10,13 @@
   <div class="col-md-4"><div class="card h-100"><div class="card-body">
     <h2 class="h5">Marcaciones</h2><p class="text-muted">Registrar entradas y salidas, y consultarlas.</p>
     <a class="btn btn-primary btn-sm" href="{{ url_for('attendance.index') }}">Abrir</a></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Vacaciones</h2><p class="text-muted">Saldo por empleado{% if current_user.is_admin %} y registro de vacaciones tomadas{% endif %}.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('vacations.index') }}">Abrir</a></div></div></div>
   {% if current_user.is_admin %}
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Planilla</h2><p class="text-muted">Generar la planilla mensual y ver su detalle.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('payroll.index') }}">Abrir</a></div></div></div>
   <div class="col-md-4"><div class="card h-100"><div class="card-body">
     <h2 class="h5">Usuarios</h2><p class="text-muted">Activar cuentas y asignar niveles de acceso.</p>
     <a class="btn btn-primary btn-sm" href="{{ url_for('users.index') }}">Abrir</a></div></div></div>

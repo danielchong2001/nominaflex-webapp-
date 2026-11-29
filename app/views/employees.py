@@ -22,7 +22,7 @@ def _payload(form, editing=False):
 @bp.get("")
 @login_required
 def index():
-    """CU-07."""
+    """CU-06."""
     q = request.args.get("q", "").strip()
     only_active = request.args.get("only_active") == "on"
     return render_template(
@@ -33,7 +33,7 @@ def index():
 @bp.route("/new", methods=["GET", "POST"])
 @login_required
 def new():
-    """CU-05."""
+    """CU-04."""
     if request.method == "POST":
         try:
             api().create_employee(token(), _payload(request.form))
@@ -50,7 +50,7 @@ def new():
 @bp.route("/<int:employee_id>/edit", methods=["GET", "POST"])
 @admin_required
 def edit(employee_id):
-    """CU-06."""
+    """CU-05."""
     if request.method == "POST":
         try:
             api().update_employee(token(), employee_id, _payload(request.form, editing=True))

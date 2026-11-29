@@ -64,7 +64,7 @@ def logout():
 
 @bp.route("/register", methods=["GET", "POST"])
 def register():
-    """CU-03. La cuenta nace con nivel Operador y desactivada hasta que un administrador la active."""
+    """CU-03 (registro). La cuenta nace con nivel Operador y desactivada hasta que un administrador la active."""
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         full_name = request.form.get("full_name", "").strip()

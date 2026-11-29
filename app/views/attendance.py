@@ -9,7 +9,7 @@ bp = Blueprint("attendance", __name__, url_prefix="/attendance")
 @bp.get("")
 @login_required
 def index():
-    """CU-09, y formulario de CU-08."""
+    """CU-08, y formulario de CU-07."""
     employee_id = request.args.get("employee_id", type=int)
     date_from = request.args.get("date_from", "")
     date_to = request.args.get("date_to", "")
@@ -29,7 +29,7 @@ def index():
 @bp.post("/<kind>")
 @login_required
 def mark(kind):
-    """CU-08. La hora la pone la API, no el navegador (RNF3)."""
+    """CU-07. La hora la pone la API, no el navegador (RNF3)."""
     if kind not in ("check-in", "check-out"):
         return redirect(url_for("attendance.index"))
     employee_id = request.form.get("employee_id", type=int)

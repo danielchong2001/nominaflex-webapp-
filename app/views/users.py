@@ -10,7 +10,7 @@ bp = Blueprint("users", __name__, url_prefix="/users")
 @bp.get("")
 @admin_required
 def index():
-    """CU-04."""
+    """CU-03 (activación de cuentas)."""
     users = User.query.order_by(User.is_active_account, User.username).all()
     return render_template("users.html", users=users, levels=LEVELS)
 

@@ -69,5 +69,5 @@ def test_connection_failure_is_unavailable(monkeypatch):
 
     monkeypatch.setattr(requests, "request", boom)
     with pytest.raises(api_client.ApiUnavailable) as err:
-        client().employees("t")
+        client().payrolls("t")
     assert err.value.status == 503

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Planilla{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Planilla</h1>
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h6">Generar planilla mensual</h2>
+  <form method="post" class="row g-2">{{ csrf() }}
+    <div class="col-auto"><input class="form-control" name="period" pattern="\d{4}-(0[1-9]|1[0-2])" placeholder="AAAA-MM" value="{{ default_period }}" required></div>
+    <div class="col-auto"><button class="btn btn-primary">Generar</button></div>
+  </form>
+  <p class="small text-muted mt-2 mb-0">Incluye a los empleados activos. Se descuentan Seguro Social y Seguro Educativo; ISR y cuotas patronales no se calculan.</p>
+</div></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Periodo</th><th>Generada</th><th class="text-end">Empleados</th><th class="text-end">Bruto</th><th class="text-end">Descuentos</th><th class="text-end">Neto</th><th></th></tr></thead>
+  <tbody>
+  {% for p in payrolls %}
+  <tr><td>{{ p.period }}</td><td>{{ p.created_at|local_dt }}</td><td class="money">{{ p.employees_count }}</td>
+      <td class="money">{{ p.total_gross|money }}</td><td class="money">{{ p.total_deductions|money }}</td><td class="money">{{ p.total_net|money }}</td>
+      <td class="text-end"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('payroll.detail', payroll_id=p.id) }}">Detalle</a></td></tr>
+  {% else %}<tr><td colspan="7" class="text-center text-muted py-4">Aún no hay planillas.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

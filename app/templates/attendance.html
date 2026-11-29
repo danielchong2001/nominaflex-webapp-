@@ -25,14 +25,15 @@
   <div class="col-auto"><button class="btn btn-outline-secondary">Filtrar</button></div>
 </form>
 <div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
-  <thead><tr><th>Empleado</th><th>Entrada</th><th>Salida</th></tr></thead>
+  <thead><tr><th>Empleado</th><th>Entrada</th><th>Salida</th><th class="text-end">Horas</th></tr></thead>
   <tbody>
   {% for r in rows %}
   <tr><td>{{ r.employee_name }}</td><td>{{ r.check_in|local_dt }}</td>
-      <td>{% if r.check_out %}{{ r.check_out|local_dt }}{% else %}<span class="badge text-bg-info">En turno</span>{% endif %}</td></tr>
+      <td>{% if r.check_out %}{{ r.check_out|local_dt }}{% else %}<span class="badge text-bg-info">En turno</span>{% endif %}</td>
+      <td class="text-end">{% if r.hours_worked is not none %}{{ '%.2f'|format(r.hours_worked|float) }}{% else %}—{% endif %}</td></tr>
   {% else %}
-  <tr><td colspan="3" class="text-center text-muted py-4">Sin marcaciones para el filtro.</td></tr>
+  <tr><td colspan="4" class="text-center text-muted py-4">Sin marcaciones para el filtro.</td></tr>
   {% endfor %}
   </tbody></table></div></div>
-<p class="small text-muted mt-2">Horas mostradas en horario de Panamá (UTC−5).</p>
+<p class="small text-muted mt-2">Horas mostradas en horario de Panamá (UTC−5). La columna «Horas» es el tiempo entre la entrada y la salida.</p>
 {% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Planilla {{ p.period }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Planilla {{ p.period }}</h1>
+<p class="text-muted">Generada el {{ p.created_at|local_dt }} · {{ p.employees_count }} empleados</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Cédula</th><th>Empleado</th><th class="text-end">Bruto</th><th class="text-end">Seguro Social (9.75 %)</th><th class="text-end">Seg. Educativo (1.25 %)</th><th class="text-end">Neto</th></tr></thead>
+  <tbody>
+  {% for d in p.details %}
+  <tr><td>{{ d.cedula }}</td><td>{{ d.employee_name }}</td><td class="money">{{ d.gross|money }}</td>
+      <td class="money">{{ d.css|money }}</td><td class="money">{{ d.se|money }}</td><td class="money">{{ d.net|money }}</td></tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr class="table-light fw-bold"><td colspan="2">Totales</td><td class="money">{{ p.total_gross|money }}</td>
+      <td class="money" colspan="2">{{ p.total_deductions|money }}</td><td class="money">{{ p.total_net|money }}</td></tr></tfoot>
+</table></div></div>
+<a class="btn btn-link mt-2" href="{{ url_for('payroll.index') }}">← Volver a planillas</a>
+{% endblock %}

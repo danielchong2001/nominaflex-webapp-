@@ -86,3 +86,25 @@ class ApiClient:
     def attendance(self, token, employee_id=None, date_from=None, date_to=None):
         params = {k: v for k, v in {"employee_id": employee_id, "date_from": date_from, "date_to": date_to}.items() if v}
         return self._call("GET", "/attendance", token, params=params)
+
+    # --- vacaciones ---
+    def vacation_balance(self, token, employee_id):
+        return self._call("GET", f"/employees/{employee_id}/vacations", token)
+
+    def register_vacation(self, token, employee_id, start_date, end_date):
+        return self._call(
+            "POST",
+            f"/employees/{employee_id}/vacations",
+            token,
+            json={"start_date": start_date, "end_date": end_date},
+        )
+
+    # --- planilla ---
+    def payrolls(self, token):
+        return self._call("GET", "/payroll", token)
+
+    def payroll(self, token, payroll_id):
+        return self._call("GET", f"/payroll/{payroll_id}", token)
+
+    def generate_payroll(self, token, period):
+        return self._call("POST", "/payroll", token, json={"period": period})
