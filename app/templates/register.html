@@ -3,7 +3,7 @@
 {% block content %}
 <div class="auth-box card"><div class="card-body p-4">
   <h1 class="h4 mb-3">Crear cuenta</h1>
-  <p class="small text-muted">La cuenta se crea con nivel Operador y queda pendiente hasta que un administrador la active.</p>
+  <p class="small text-muted">Nota: La cuenta entrara a revision y queda pendiente hasta que se apruebe.</p>
   <form method="post">{{ csrf() }}
     <div class="mb-3"><label class="form-label" for="full_name">Nombre completo</label>
       <input class="form-control" id="full_name" name="full_name" value="{{ form.get('full_name', '') }}" required maxlength="100"></div>
