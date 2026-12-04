@@ -4,9 +4,9 @@
 <h1 class="h3 mb-1">{{ b.employee_name }}</h1>
 <p class="text-muted">Ingreso: {{ b.hire_date }} · {{ b.service_days }} días de servicio</p>
 <div class="row g-3 mb-4">
-  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Ganadas</div><div class="h3 mb-0">{{ b.accrued }}</div></div></div></div>
-  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Tomadas</div><div class="h3 mb-0">{{ b.taken }}</div></div></div></div>
-  <div class="col-md-4"><div class="card border-start border-4 border-success"><div class="card-body"><div class="text-muted small">Saldo disponible</div><div class="h3 mb-0">{{ b.balance }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Vacaciones Acumulado</div><div class="h3 mb-0">{{ b.accrued }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Vacaciones Tomadas</div><div class="h3 mb-0">{{ b.taken }}</div></div></div></div>
+  <div class="col-md-4"><div class="card border-start border-4 border-success"><div class="card-body"><div class="text-muted small">Vacaciones Disponible</div><div class="h3 mb-0">{{ b.balance }}</div></div></div></div>
 </div>
 <p class="small text-muted">Se gana 1 día por cada 11 de servicio (Art. 54, Código de Trabajo), con un decimal.</p>
 
